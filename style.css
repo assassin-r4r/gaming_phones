@@ -1,0 +1,121 @@
+/* 1. Объявляем переменные для всей цветовой палитры сайта */
+:root {
+    --bg-page: #f4f6fb;          /* Светлый фон всей страницы */
+    --bg-card: #ffffff;          /* Чистый белый фон карточек */
+    --text-main: #111827;        /* Глубокий графитовый для заголовков */
+    --text-muted: #6b7280;       /* Спокойный серый для описаний */
+    --accent-primary: #4f46e5;   /* Современный индиго (кнопки, выделения) */
+    --accent-hover: #4338ca;     /* Более тёмный индиго при наведении */
+    --accent-game: #10b981;      /* Изумрудный акцент для игровых фишек */
+    --border-color: #e5e7eb;     /* Тонкая рамка карточек */
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05); /* Мягкая тень */
+}
+
+/* 2. Применяем переменные к базовым элементам */
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    color: var(--accent-primary);
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: var(--text-muted);
+    margin-top: 0;
+}
+
+/* Стили для кнопок фильтрации */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease; /* анимация */
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.filter-btn.active {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+    border-color: var(--accent-primary);
+}
+
+/* --- НАСТРОЙКА СЕТКИ (CSS GRID) --- */
+/* --- НАСТРОЙКА СЕТКИ (CSS GRID) --- */
+.catalog {
+    display: grid;
+    /* auto-fill не растягивает одинокую карточку на весь экран.
+       Карточка будет шириной от 270px до 320px (или растянется поровну, когда карточек станет 3-4) */
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Светлая карточка с тенью */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, border-color 0.2s ease; /* анимация */
+}
+
+/* Лёгкий подъём карточки при наведении курсора */
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-primary);
+}
+
+/* Контейнер для фото смартфона */
+.card-image {
+    background-color: var(--bg-page);
+    border-radius: 12px;
+    height: 190px;           /* Фиксированная высота рамки под фото */
+    width: 100%;             /* Ширина строго по размеру карточки */
+    padding: 12px;           /* Небольшой отступ внутри, чтобы телефон не упирался в края */
+    box-sizing: border-box;  /* Чтобы padding не увеличивал ширину блока */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    overflow: hidden;        /* Обрезает всё, что пытается вылезти за пределы рамки */
+}
+
+/* Сама картинка внутри контейнера */
+.card-image img {
+    max-width: 100%;         /* Картинка никогда не станет шире контейнера */
+    max-height: 100%;        /* Картинка никогда не станет выше контейнера */
+    width: auto;
+    height: auto;
+    object-fit: contain;     /* Сохраняет пропорции телефона без искажений */
+    transition: transform 0.25s ease;
+}
